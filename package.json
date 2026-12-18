@@ -1,0 +1,14 @@
+{
+  "name": "versalo-shopify-landing-page",
+  "version": "1.0.0",
+  "private": true,
+  "description": "Versalo — a one-page marketing site for a fictional Shopify translation SaaS, built with HTML5, modern CSS, and vanilla JavaScript.",
+  "type": "module",
+  "scripts": {
+    "serve": "node tests/serve.mjs",
+    "test": "node tests/e2e.mjs"
+  },
+  "devDependencies": {
+    "playwright-core": "^1.66.1"
+  }
+}
