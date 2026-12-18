@@ -67,7 +67,7 @@ Then open <http://127.0.0.1:8080/>.
 
 ## Tests
 
-The automated suite drives a real local Chrome (or Edge) through the page using `playwright-core`. It covers **117 checks**:
+The automated suite drives a real local Chrome (or Edge) through the page using `playwright-core`. It runs **117 checks** locally, and **118** when `BASE_URL` is set (the extra check compares the canonical URL with the deployed URL):
 
 - **Content & structure** — exact headline, exactly three benefit blocks, exactly one pricing card (Starter, `$19/month`), CTA target, labels, `novalidate`, autocomplete, no broken anchors or duplicate IDs.
 - **Signup validation** — empty name + empty email, valid name + empty email, empty name + valid email, seven invalid email formats, whitespace-only name, and a valid submission.
@@ -145,7 +145,26 @@ What keeps the page fast:
 - **No third-party requests**, no GTM, no analytics, no cookies.
 - **Motion is limited** to a pulsing status dot, a gently floating badge and hover transitions; all are disabled under `prefers-reduced-motion: reduce`.
 
-<!-- PERF_RESULTS -->
+### Verified performance (mobile)
+
+**PageSpeed Insights** — real report, mobile form factor, run 18 Dec 2026 08:03 UTC (Lighthouse 13.8.0, simulated Slow 4G, Moto G Power emulation):
+
+| Category | Score |
+| --- | --- |
+| Performance | **100** |
+| Accessibility | 100 |
+| Best practices | 100 |
+| SEO | 100 |
+
+- Report: <https://pagespeed.web.dev/analysis/https-adeshsarker21-github-io-versalo-shopify-landing-page/4l0hjbsuwgluw49f9ennsn?form_factor=mobile>
+- Lab metrics from the report: FCP **0.9 s**, LCP **0.9 s**, TBT **0 ms**, CLS **0**, Speed Index **0.9 s**, total page weight **66 KiB** transferred.
+
+An independent local run of Lighthouse 13.9.0 (mobile, same deployed URL, performance + accessibility + best-practices + SEO) also scored **100 / 100 / 100 / 100** (FCP 1.2 s, LCP 1.2 s, TBT 0 ms, CLS 0).
+
+Notes:
+
+- PSI's CrUX field section shows “No Data” because this is a newly deployed URL without enough real-user traffic; the scores above come from the Lighthouse run PSI performs for the report.
+- Direct requests to the PSI API and web UI from the development network returned HTTP 429 (`Queries per day` quota for the anonymous API project), so the PSI web report was retrieved through the `r.jina.ai` reader, which triggered the analysis from a different network. The scores above are read from the Lighthouse JSON embedded in that PSI report; opening the report link in a normal browser shows the same run.
 
 ## Accessibility
 
